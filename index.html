@@ -1,34 +1,47 @@
+
 <style>
-/* =========================================================
-   XATSPACE — REDESIGN GOLD / BLACK
-   Estrutura responsiva e eventos registrados via JavaScript
-   ========================================================= */
-#xatspace-app, #xatspace-app * { box-sizing: border-box; }
+/* =====================================================
+   XATSPACE — LUXURY BLACK & GOLD REDESIGN
+   ===================================================== */
+
+#xatspace-app,
+#xatspace-app * {
+    box-sizing: border-box;
+}
+
 #xatspace-app {
     position: relative;
     min-height: 100vh;
-    padding: 28px 16px 50px;
+    padding: 35px 18px 55px;
     color: #f5f2e9;
     font-family: "Segoe UI", Tahoma, sans-serif;
-    overflow: hidden;
     isolation: isolate;
+    overflow: hidden;
 }
+
 #xatspace-app .xs-background {
     position: fixed;
     inset: 0;
     z-index: -2;
     background: #080808 url("https://i.imgur.com/UB2QLtd.gif") center/cover no-repeat;
 }
+
 #xatspace-app .xs-shade {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(135deg, rgba(0,0,0,.78), rgba(8,8,8,.55), rgba(0,0,0,.88));
+    background: rgba(0,0,0,.78);
     pointer-events: none;
 }
-#xatspace-app button { font: inherit; }
 
-/* Entrada */
+#xatspace-app button {
+    font: inherit;
+}
+
+/* =====================================================
+   NOVA TELA DE ENTRADA
+   ===================================================== */
+
 #xatspace-app #landing-page {
     position: fixed;
     inset: 0;
@@ -36,252 +49,347 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0,0,0,.48);
-    opacity: 1;
-    visibility: visible;
-    transition: opacity .65s ease, visibility .65s ease;
+    background:
+        radial-gradient(ellipse at center, rgba(212,175,55,.10), transparent 45%),
+        rgba(0,0,0,.92);
+    transition: opacity .7s ease, visibility .7s ease;
 }
+
 #xatspace-app #landing-page.xs-leaving {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
-#xatspace-app .enter-btn {
-    min-width: 190px;
-    padding: 17px 42px;
-    border: 1px solid rgba(255,225,145,.9);
-    border-radius: 3px;
-    color: #100d06;
-    background: linear-gradient(120deg,#9b7624,#f5d77b,#b18a32);
-    box-shadow: 0 0 28px rgba(212,175,55,.28);
-    font-size: 15px;
-    font-weight: 900;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    cursor: pointer;
-    position: relative;
-    z-index: 100000;
-    pointer-events: auto;
-    touch-action: manipulation;
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-#xatspace-app .enter-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 38px rgba(212,175,55,.55);
+
+#xatspace-app .landing-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
-/* Layout principal */
+#xatspace-app .landing-symbol {
+    width: 95px;
+    height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 35px;
+    border: 1px solid rgba(212,175,55,.7);
+    border-radius: 50%;
+    color: #e6c66d;
+    font-size: 37px;
+    box-shadow: 0 0 45px rgba(212,175,55,.13);
+    animation: xsLandingFloat 4s ease-in-out infinite;
+}
+
+#xatspace-app .landing-line {
+    width: 55px;
+    height: 1px;
+    margin-bottom: 32px;
+    background: #d4af37;
+}
+
+#xatspace-app .enter-btn {
+    min-width: 180px;
+    padding: 17px 38px;
+    border: 1px solid #d4af37;
+    border-radius: 2px;
+    color: #d4af37;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    cursor: pointer;
+    transition: .35s ease;
+    touch-action: manipulation;
+}
+
+#xatspace-app .enter-btn:hover {
+    color: #080808;
+    background: #d4af37;
+    box-shadow: 0 0 35px rgba(212,175,55,.25);
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+   CONTEÚDO PRINCIPAL
+   ===================================================== */
+
 #xatspace-app .main-wrapper {
-    width: min(1040px, 100%);
+    width: min(1080px, 100%);
     margin: 0 auto;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(18px);
-    transition: opacity .75s ease, transform .75s ease, visibility .75s;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .8s ease, visibility .8s;
 }
+
 #xatspace-app .main-wrapper.visible {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
+
+/* Cabeçalho */
+
 #xatspace-app .topline {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 15px;
-    padding: 0 4px;
+    margin-bottom: 22px;
+    padding: 0 5px;
     color: #c5a34c;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 3px;
-    text-transform: uppercase;
-}
-#xatspace-app .topline span:last-child { color: rgba(255,255,255,.55); }
-#xatspace-app .profile-shell {
-    display: grid;
-    grid-template-columns: 265px minmax(0,1fr);
-    min-height: 570px;
-    overflow: hidden;
-    border: 1px solid rgba(212,175,55,.35);
-    background: rgba(8,8,8,.9);
-    box-shadow: 0 22px 70px rgba(0,0,0,.55), 0 0 30px rgba(212,175,55,.08);
-    backdrop-filter: blur(12px);
 }
 
-/* Coluna lateral */
+#xatspace-app .topline span:last-child {
+    color: rgba(255,255,255,.45);
+}
+
+/* =====================================================
+   ESTRUTURA NOVA
+   ===================================================== */
+
+#xatspace-app .profile-shell {
+    display: grid;
+    grid-template-columns: 310px minmax(0,1fr);
+    overflow: hidden;
+    border: 1px solid rgba(212,175,55,.3);
+    background: rgba(7,7,7,.94);
+    box-shadow: 0 25px 80px rgba(0,0,0,.65);
+}
+
+/* Lateral */
+
 #xatspace-app .side-panel {
     position: relative;
-    padding: 34px 22px 25px;
-    border-right: 1px solid rgba(212,175,55,.22);
-    background: linear-gradient(165deg,rgba(212,175,55,.09),rgba(255,255,255,.015) 48%,rgba(0,0,0,.2));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 55px 25px 35px;
     text-align: center;
+    border-right: 1px solid rgba(212,175,55,.2);
+    background:
+        radial-gradient(circle at 50% 20%, rgba(212,175,55,.10), transparent 55%),
+        rgba(255,255,255,.012);
 }
+
 #xatspace-app .avatar-frame {
-    width: 132px;
-    height: 132px;
-    margin: 0 auto 21px;
+    width: 145px;
+    height: 145px;
     padding: 5px;
+    margin-bottom: 25px;
     border: 1px solid #d4af37;
     border-radius: 50%;
-    box-shadow: 0 0 24px rgba(212,175,55,.28);
-    animation: xsFloat 4s ease-in-out infinite;
+    box-shadow: 0 0 30px rgba(212,175,55,.2);
+    animation: xsFloat 5s ease-in-out infinite;
 }
+
 #xatspace-app .avatar-img {
     width: 100%;
     height: 100%;
     border-radius: 50%;
     background: url("https://i.imgur.com/YDKnxJi.jpeg") center/cover no-repeat;
 }
+
 #xatspace-app .profile-name {
     margin: 0;
     color: #f2d47a;
     font-size: 29px;
     font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     overflow-wrap: anywhere;
 }
+
 #xatspace-app .profile-id {
-    margin: 9px 0 25px;
-    color: #aaa18a;
+    margin-top: 12px;
+    color: #8f8877;
     font-size: 11px;
     letter-spacing: 2px;
 }
+
 #xatspace-app .side-line {
+    width: 75%;
     height: 1px;
-    margin: 0 12px 22px;
-    background: linear-gradient(90deg,transparent,#b99439,transparent);
+    margin: 30px 0;
+    background: linear-gradient(90deg,transparent,#b9953e,transparent);
 }
+
 #xatspace-app .side-caption {
-    color: rgba(255,255,255,.42);
+    color: #a18b50;
     font-size: 9px;
-    letter-spacing: 3px;
+    letter-spacing: 4px;
     text-transform: uppercase;
 }
 
-/* Conteúdo */
-#xatspace-app .main-panel { min-width: 0; padding: 28px; }
+/* =====================================================
+   PAINEL PRINCIPAL
+   ===================================================== */
+
+#xatspace-app .main-panel {
+    min-width: 0;
+    padding: 35px;
+}
+
 #xatspace-app .panel-heading {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 18px;
-    margin-bottom: 23px;
-    border-bottom: 1px solid rgba(212,175,55,.25);
+    padding-bottom: 25px;
+    margin-bottom: 27px;
+    border-bottom: 1px solid rgba(212,175,55,.23);
 }
+
 #xatspace-app .eyebrow {
     display: block;
-    margin-bottom: 7px;
+    margin-bottom: 10px;
     color: #b9953e;
     font-size: 9px;
     font-weight: 800;
-    letter-spacing: 3px;
+    letter-spacing: 4px;
     text-transform: uppercase;
 }
+
 #xatspace-app .panel-heading h2 {
     margin: 0;
     color: #fff;
-    font-size: clamp(22px,3vw,30px);
+    font-size: clamp(24px,3vw,34px);
     font-weight: 800;
-    letter-spacing: .5px;
+    letter-spacing: 1px;
 }
-#xatspace-app .heading-mark { color: #d4af37; font-size: 22px; }
 
-/* Navegação */
+#xatspace-app .heading-mark {
+    color: #d4af37;
+    font-size: 29px;
+}
+
+/* =====================================================
+   MENU
+   ===================================================== */
+
 #xatspace-app .nav-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
+    gap: 9px;
+    margin-bottom: 25px;
 }
+
 #xatspace-app .tab-btn {
-    padding: 10px 15px;
-    border: 1px solid rgba(212,175,55,.42);
+    padding: 11px 17px;
+    border: 1px solid rgba(212,175,55,.3);
     border-radius: 2px;
     color: #c9b77f;
-    background: rgba(255,255,255,.025);
+    background: rgba(255,255,255,.02);
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     cursor: pointer;
-    touch-action: manipulation;
     transition: .25s ease;
+    touch-action: manipulation;
 }
+
 #xatspace-app .tab-btn:hover,
 #xatspace-app .tab-btn.active {
     color: #080705;
     border-color: #e2c15f;
     background: linear-gradient(120deg,#a17c2a,#efd477);
 }
-#xatspace-app .content-pane { display: none; }
+
+/* Conteúdo das abas */
+
+#xatspace-app .content-pane {
+    display: none;
+}
+
 #xatspace-app .content-pane.active-pane {
     display: block;
-    animation: xsFade .35s ease;
+    animation: xsFade .4s ease;
 }
+
 #xatspace-app .info-card {
-    padding: 23px;
-    border: 1px solid rgba(255,255,255,.09);
-    border-left: 2px solid #b9953e;
-    background: linear-gradient(120deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+    min-height: 180px;
+    padding: 27px;
+    border: 1px solid rgba(212,175,55,.17);
+    background: linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
 }
+
 #xatspace-app .info-card h3 {
-    margin: 0 0 16px;
+    margin: 0 0 20px;
     color: #e1c267;
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
+
 #xatspace-app .info-card p {
-    margin: 10px 0;
+    margin: 12px 0;
     color: #d0cec7;
     font-size: 13px;
-    line-height: 1.8;
+    line-height: 1.9;
 }
-#xatspace-app .info-card b { color: #e5c66c; }
 
-/* Galeria */
+#xatspace-app .info-card b {
+    color: #e5c66c;
+}
+
+/* =====================================================
+   GALERIA
+   ===================================================== */
+
 #xatspace-app .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 11px;
+    gap: 13px;
 }
+
 #xatspace-app .gal-thumb {
     width: 100%;
-    aspect-ratio: 1.25;
+    aspect-ratio: 1.2;
     border: 1px solid rgba(212,175,55,.25);
-    border-radius: 3px;
+    border-radius: 2px;
     background-position: center;
     background-size: cover;
     cursor: zoom-in;
-    transition: transform .25s ease,border-color .25s ease,filter .25s ease;
+    transition: transform .3s ease, border-color .3s ease, filter .3s ease;
 }
+
 #xatspace-app .gal-thumb:hover {
-    transform: translateY(-3px);
+    transform: scale(1.035);
     border-color: #e5c66c;
     filter: brightness(1.12);
 }
 
-/* Player */
+/* =====================================================
+   PLAYER
+   ===================================================== */
+
 #xatspace-app #player-section {
     display: none;
     margin-top: 20px;
-    padding: 20px;
-    border: 1px solid rgba(212,175,55,.42);
-    background: rgba(0,0,0,.48);
+    padding: 24px;
+    border: 1px solid rgba(212,175,55,.35);
+    background: rgba(0,0,0,.45);
 }
-#xatspace-app #player-section.player-visible { display: block; }
+
+#xatspace-app #player-section.player-visible {
+    display: block;
+    animation: xsFade .3s ease;
+}
+
 #xatspace-app .player-title {
-    margin: 0 0 12px;
+    margin: 0 0 15px;
     color: #e4c66c;
     font-size: 12px;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
     text-transform: uppercase;
 }
+
 #xatspace-app #track-title {
     display: block;
     overflow: hidden;
@@ -290,9 +398,16 @@
     white-space: nowrap;
     text-overflow: ellipsis;
 }
-#xatspace-app .player-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
+
+#xatspace-app .player-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
 #xatspace-app .vol-btn {
-    padding: 7px 10px;
+    padding: 9px 13px;
     border: 1px solid #a98732;
     border-radius: 2px;
     color: #0b0905;
@@ -300,24 +415,36 @@
     font-size: 10px;
     font-weight: 900;
     cursor: pointer;
+    transition: .2s ease;
 }
+
+#xatspace-app .vol-btn:hover {
+    background: #f2d47a;
+}
+
 #xatspace-app .player-note {
-    margin-top: 12px;
+    margin-top: 15px;
     color: #777;
     font-size: 10px;
     line-height: 1.5;
 }
+
+/* Rodapé */
+
 #xatspace-app .footer-card {
-    margin-top: 18px;
-    padding: 14px;
-    border: 1px solid rgba(212,175,55,.18);
+    margin-top: 25px;
+    padding: 17px;
+    border-top: 1px solid rgba(212,175,55,.17);
     color: #777;
     font-size: 9px;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
     text-align: center;
 }
 
-/* Zoom e aviso */
+/* =====================================================
+   ZOOM
+   ===================================================== */
+
 #xatspace-app #zoom-overlay {
     position: fixed;
     inset: 0;
@@ -326,24 +453,31 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(0,0,0,.94);
+    background: rgba(0,0,0,.95);
     cursor: zoom-out;
     backdrop-filter: blur(8px);
 }
-#xatspace-app #zoom-overlay.active { display: flex; }
+
+#xatspace-app #zoom-overlay.active {
+    display: flex;
+}
+
 #xatspace-app #zoom-img {
     max-width: min(900px,92vw);
     max-height: 86vh;
     border: 2px solid #d4af37;
-    border-radius: 4px;
+    border-radius: 3px;
     object-fit: contain;
 }
+
+/* Aviso de segurança */
+
 #xatspace-app #sec-msg {
     position: fixed;
     left: 50%;
     bottom: 0;
     z-index: 100002;
-    padding: 11px 22px;
+    padding: 12px 22px;
     color: #090806;
     background: #d4af37;
     border-radius: 3px 3px 0 0;
@@ -353,28 +487,88 @@
     transition: transform .3s ease;
     pointer-events: none;
 }
-#xatspace-app #sec-msg.show-sec { transform: translate(-50%,0); }
 
-@keyframes xsFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
-@keyframes xsFade { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
-
-@media (max-width:720px) {
-    #xatspace-app { padding: 16px 10px 35px; }
-    #xatspace-app .profile-shell { grid-template-columns: 1fr; }
-    #xatspace-app .side-panel {
-        padding: 25px 18px 20px;
-        border-right: 0;
-        border-bottom: 1px solid rgba(212,175,55,.22);
-    }
-    #xatspace-app .avatar-frame { width: 105px; height: 105px; margin-bottom: 14px; }
-    #xatspace-app .profile-name { font-size: 24px; }
-    #xatspace-app .profile-id { margin-bottom: 14px; }
-    #xatspace-app .side-line { margin-bottom: 12px; }
-    #xatspace-app .main-panel { padding: 20px 15px; }
-    #xatspace-app .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#xatspace-app #sec-msg.show-sec {
+    transform: translate(-50%,0);
 }
+
+/* =====================================================
+   ANIMAÇÕES
+   ===================================================== */
+
+@keyframes xsFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes xsLandingFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes xsFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+
+@media (max-width: 720px) {
+
+    #xatspace-app {
+        padding: 18px 10px 35px;
+    }
+
+    #xatspace-app .profile-shell {
+        grid-template-columns: 1fr;
+    }
+
+    #xatspace-app .side-panel {
+        padding: 30px 20px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(212,175,55,.2);
+    }
+
+    #xatspace-app .avatar-frame {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 17px;
+    }
+
+    #xatspace-app .profile-name {
+        font-size: 25px;
+    }
+
+    #xatspace-app .side-line {
+        margin: 20px 0;
+    }
+
+    #xatspace-app .main-panel {
+        padding: 22px 15px;
+    }
+
+    #xatspace-app .gallery-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    #xatspace-app .topline {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    #xatspace-app .landing-symbol {
+        width: 80px;
+        height: 80px;
+        font-size: 30px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    #xatspace-app *, #xatspace-app *::before, #xatspace-app *::after {
+    #xatspace-app *,
+    #xatspace-app *::before,
+    #xatspace-app *::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
     }
@@ -382,241 +576,529 @@
 </style>
 
 <div id="xatspace-app">
+
     <div class="xs-background"></div>
     <div class="xs-shade"></div>
 
+    <!-- TELA DE ENTRADA -->
+
     <div id="landing-page">
-        <button type="button" class="enter-btn" id="enter-button">Entrar</button>
+        <div class="landing-content">
+
+            <div class="landing-symbol">✦</div>
+
+            <div class="landing-line"></div>
+
+            <button type="button" class="enter-btn" id="enter-button">
+                ENTER
+            </button>
+
+        </div>
     </div>
 
+    <!-- PERFIL -->
+
     <main class="main-wrapper" id="main-content">
+
         <div class="topline">
-            <span>Xatspace / Personal Profile</span>
+            <span>XATSPACE / PERSONAL PROFILE</span>
             <span>© 2026</span>
         </div>
 
         <div class="profile-shell">
+
+            <!-- LATERAL -->
+
             <aside class="side-panel">
-                <div class="avatar-frame"><div class="avatar-img"></div></div>
+
+                <div class="avatar-frame">
+                    <div class="avatar-img"></div>
+                </div>
+
                 <h1 class="profile-name">Nome aqui</h1>
+
                 <div class="profile-id">ID: 123456</div>
+
                 <div class="side-line"></div>
+
                 <div class="side-caption">Personal space</div>
+
             </aside>
 
+            <!-- CONTEÚDO -->
+
             <section class="main-panel">
+
                 <div class="panel-heading">
+
                     <div>
                         <span class="eyebrow">Welcome to my space</span>
                         <h2>Meu Perfil</h2>
                     </div>
+
                     <span class="heading-mark">✦</span>
+
                 </div>
+
+                <!-- MENU -->
 
                 <nav class="nav-tabs" aria-label="Navegação do perfil">
-                    <button type="button" class="tab-btn active" data-tab="tab-inicio">Início</button>
-                    <button type="button" class="tab-btn" data-tab="tab-perfil">Perfil</button>
-                    <button type="button" class="tab-btn" data-tab="tab-galeria">Galeria</button>
-                    <button type="button" class="tab-btn" id="music-toggle">Player</button>
+
+                    <button type="button" class="tab-btn active" data-tab="tab-inicio">
+                        Início
+                    </button>
+
+                    <button type="button" class="tab-btn" data-tab="tab-perfil">
+                        Perfil
+                    </button>
+
+                    <button type="button" class="tab-btn" data-tab="tab-galeria">
+                        Galeria
+                    </button>
+
+                    <button type="button" class="tab-btn" id="music-toggle">
+                        Player
+                    </button>
+
                 </nav>
 
+                <!-- INÍCIO -->
+
                 <div id="tab-inicio" class="content-pane active-pane">
+
                     <div class="info-card">
+
                         <h3>Sobre o Projeto</h3>
-                        <p>Bem-vindo ao centro de tecnologia Xatspace. Especialista em hardware e design digital.</p>
+
+                        <p>
+                            Bem-vindo ao centro de tecnologia Xatspace.
+                            Especialista em hardware e design digital.
+                        </p>
+
                     </div>
+
                 </div>
+
+                <!-- PERFIL -->
 
                 <div id="tab-perfil" class="content-pane">
+
                     <div class="info-card">
+
                         <h3>Dados Pessoais</h3>
-                        <p><b>🌍 País:</b> Brasil | <b>🎂 Idade:</b> 20 Anos</p>
-                        <p><b>🗣️ Idioma:</b> Português - Espanhol | <b>📅 Ano:</b> 2026</p>
-                        <p><b>♈ Signo:</b> Áries</p>
+
+                        <p>
+                            <b>🌍 País:</b> Brasil |
+                            <b>🎂 Idade:</b> 20 Anos
+                        </p>
+
+                        <p>
+                            <b>🗣️ Idioma:</b> Português - Espanhol |
+                            <b>📅 Ano:</b> 2026
+                        </p>
+
+                        <p>
+                            <b>♈ Signo:</b> Áries
+                        </p>
+
                     </div>
+
                 </div>
+
+                <!-- GALERIA -->
 
                 <div id="tab-galeria" class="content-pane">
+
                     <div class="info-card">
+
                         <h3>Minha Galeria</h3>
+
                         <div class="gallery-grid">
-                            <button type="button" class="gal-thumb" data-image="https://i.imgur.com/LSZOs8Q.jpeg" aria-label="Abrir imagem 1" style="background-image:url('https://i.imgur.com/LSZOs8Q.jpeg')"></button>
-                            <button type="button" class="gal-thumb" data-image="https://i.imgur.com/BGULIuI.jpeg" aria-label="Abrir imagem 2" style="background-image:url('https://i.imgur.com/BGULIuI.jpeg')"></button>
-                            <button type="button" class="gal-thumb" data-image="https://i.imgur.com/HCn75BA.jpeg" aria-label="Abrir imagem 3" style="background-image:url('https://i.imgur.com/HCn75BA.jpeg')"></button>
-                            <button type="button" class="gal-thumb" data-image="https://i.imgur.com/QvXRzEF.jpeg" aria-label="Abrir imagem 4" style="background-image:url('https://i.imgur.com/QvXRzEF.jpeg')"></button>
-                            <button type="button" class="gal-thumb" data-image="https://i.imgur.com/0h6IQIZ.jpeg" aria-label="Abrir imagem 5" style="background-image:url('https://i.imgur.com/0h6IQIZ.jpeg')"></button>
+
+                            <button type="button"
+                                class="gal-thumb"
+                                data-image="https://i.imgur.com/LSZOs8Q.jpeg"
+                                aria-label="Abrir imagem 1"
+                                style="background-image:url('https://i.imgur.com/LSZOs8Q.jpeg')">
+                            </button>
+
+                            <button type="button"
+                                class="gal-thumb"
+                                data-image="https://i.imgur.com/BGULIuI.jpeg"
+                                aria-label="Abrir imagem 2"
+                                style="background-image:url('https://i.imgur.com/BGULIuI.jpeg')">
+                            </button>
+
+                            <button type="button"
+                                class="gal-thumb"
+                                data-image="https://i.imgur.com/HCn75BA.jpeg"
+                                aria-label="Abrir imagem 3"
+                                style="background-image:url('https://i.imgur.com/HCn75BA.jpeg')">
+                            </button>
+
+                            <button type="button"
+                                class="gal-thumb"
+                                data-image="https://i.imgur.com/QvXRzEF.jpeg"
+                                aria-label="Abrir imagem 4"
+                                style="background-image:url('https://i.imgur.com/QvXRzEF.jpeg')">
+                            </button>
+
+                            <button type="button"
+                                class="gal-thumb"
+                                data-image="https://i.imgur.com/0h6IQIZ.jpeg"
+                                aria-label="Abrir imagem 5"
+                                style="background-image:url('https://i.imgur.com/0h6IQIZ.jpeg')">
+                            </button>
+
                         </div>
+
                     </div>
+
                 </div>
+
+                <!-- PLAYER -->
 
                 <div id="player-section">
+
                     <h3 class="player-title">Music Player</h3>
-                    <span id="track-title">Selecione o player para iniciar</span>
+
+                    <span id="track-title">
+                        Selecione o player para iniciar
+                    </span>
+
                     <audio id="player-core" preload="none"></audio>
+
                     <div class="player-controls">
-                        <button type="button" class="vol-btn" data-volume="0">VOL 0%</button>
-                        <button type="button" class="vol-btn" data-volume="0.5">VOL 50%</button>
-                        <button type="button" class="vol-btn" data-volume="1">VOL 100%</button>
+
+                        <button type="button" class="vol-btn" data-volume="0">
+                            VOL 0%
+                        </button>
+
+                        <button type="button" class="vol-btn" data-volume="0.5">
+                            VOL 50%
+                        </button>
+
+                        <button type="button" class="vol-btn" data-volume="1">
+                            VOL 100%
+                        </button>
+
                     </div>
-                    <div class="player-note" id="player-note">A reprodução pode depender das permissões de áudio do navegador.</div>
+
+                    <div class="player-note" id="player-note">
+                        A reprodução pode depender das permissões de áudio do navegador.
+                    </div>
+
                 </div>
 
-                <div class="footer-card">XATSPACE SECURITY &nbsp; • &nbsp; © 2026</div>
+                <div class="footer-card">
+                    XATSPACE SECURITY &nbsp; • &nbsp; © 2026
+                </div>
+
             </section>
+
         </div>
+
     </main>
 
+    <!-- ZOOM DAS IMAGENS -->
+
     <div id="zoom-overlay" aria-hidden="true">
+
         <img id="zoom-img" src="" alt="Imagem ampliada">
+
     </div>
-    <div id="sec-msg">Copyright - Acesso Proibido</div>
+
+    <!-- AVISO DE SEGURANÇA -->
+
+    <div id="sec-msg">
+        Copyright - Acesso Proibido
+    </div>
+
 </div>
 
 <script>
 (function () {
+
     "use strict";
 
     function initXatspace() {
+
         var root = document.getElementById("xatspace-app");
+
         if (!root || root.getAttribute("data-initialized") === "yes") return;
+
         root.setAttribute("data-initialized", "yes");
 
         var landing = root.querySelector("#landing-page");
         var main = root.querySelector("#main-content");
         var enterButton = root.querySelector("#enter-button");
+
         var playerSection = root.querySelector("#player-section");
         var audio = root.querySelector("#player-core");
         var title = root.querySelector("#track-title");
         var note = root.querySelector("#player-note");
+
         var zoomOverlay = root.querySelector("#zoom-overlay");
         var zoomImg = root.querySelector("#zoom-img");
 
+        /* PLAYLIST */
+
         var playlist = [
-            { n: "Abraham-Mateo - BAI LALA", u: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
-            { n: "Alex Warren - Ordinary", u: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },
-            { n: "Eminem - You dont know", u: "https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1" },
-            { n: "The Sound of Silence", u: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
-            { n: "Desireless - Voyage Voyage", u: "https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1" }
+
+            {
+                name: "Avicii - Without You (Sound Rush Hardstyle Bootleg",
+                url: "https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"
+            },
+
+            {
+                name: "Billie Eilish - Bad Guy (Tiesto Remix)",
+                url: "https://www.dropbox.com/scl/fi/5egzcbhoow3h4u0csxp5s/Billie-Eilish-Bad-Guy-Ti-sto-Remix.mp3?rlkey=2p7vsfo6lv8oxmis7iv1nih2f&st=2ldonj76&raw=1"
+            }
+
         ];
+
         var currentTrack = 0;
 
+        /* ENTRAR */
+
         function startExperience(event) {
+
             if (event) {
                 event.preventDefault();
                 event.stopPropagation();
             }
+
             landing.classList.add("xs-leaving");
             main.classList.add("visible");
+
             window.setTimeout(function () {
                 landing.style.display = "none";
-            }, 700);
-            /* Não deixa falha no áudio impedir a abertura do perfil. */
-        }
+            }, 750);
 
-        function openTab(id, button) {
-            root.querySelectorAll(".content-pane").forEach(function (pane) {
-                pane.classList.remove("active-pane");
-            });
-            var selected = root.querySelector("#" + id);
-            if (selected) selected.classList.add("active-pane");
-            root.querySelectorAll(".tab-btn[data-tab]").forEach(function (btn) {
-                btn.classList.toggle("active", btn === button);
-            });
-        }
-
-        function loadMusic(index) {
-            if (!audio || !playlist[index]) return;
-            currentTrack = index;
-            audio.src = playlist[index].u;
-            title.textContent = "Tocando: " + playlist[index].n;
-            var playPromise = audio.play();
-            if (playPromise && typeof playPromise.catch === "function") {
-                playPromise.catch(function () {
-                    note.textContent = "O navegador não permitiu iniciar o áudio automaticamente. Use os controles de áudio do navegador ou tente novamente.";
-                });
-            }
-        }
-
-        function showSecurityMessage() {
-            var message = root.querySelector("#sec-msg");
-            message.classList.add("show-sec");
-            window.setTimeout(function () {
-                message.classList.remove("show-sec");
-            }, 1800);
         }
 
         if (enterButton) {
             enterButton.addEventListener("click", startExperience);
-            enterButton.addEventListener("touchend", startExperience, { passive: false });
+        }
+
+        /* NAVEGAÇÃO */
+
+        function openTab(id, button) {
+
+            root.querySelectorAll(".content-pane").forEach(function (pane) {
+                pane.classList.remove("active-pane");
+            });
+
+            var selected = root.querySelector("#" + id);
+
+            if (selected) {
+                selected.classList.add("active-pane");
+            }
+
+            root.querySelectorAll(".tab-btn[data-tab]").forEach(function (btn) {
+                btn.classList.toggle("active", btn === button);
+            });
+
         }
 
         root.querySelectorAll(".tab-btn[data-tab]").forEach(function (button) {
+
             button.addEventListener("click", function () {
                 openTab(button.getAttribute("data-tab"), button);
             });
+
         });
 
-        var musicButton = root.querySelector("#music-toggle");
-        if (musicButton) {
-            musicButton.addEventListener("click", function () {
-                var isVisible = playerSection.classList.toggle("player-visible");
-                if (isVisible && !audio.src) loadMusic(0);
-            });
+        /* MÚSICA */
+
+        function loadMusic(index) {
+
+            if (!audio || !playlist[index]) return;
+
+            currentTrack = index;
+
+            audio.src = playlist[index].url;
+
+            title.textContent = "Tocando: " + playlist[index].name;
+
+            var playPromise = audio.play();
+
+            if (playPromise && typeof playPromise.catch === "function") {
+
+                playPromise.catch(function () {
+
+                    note.textContent =
+                        "Não foi possível reproduzir automaticamente. Verifique o link ou tente novamente.";
+
+                });
+
+            }
+
         }
 
-        root.querySelectorAll(".vol-btn[data-volume]").forEach(function (button) {
-            button.addEventListener("click", function () {
-                audio.volume = Number(button.getAttribute("data-volume"));
+        var musicButton = root.querySelector("#music-toggle");
+
+        if (musicButton) {
+
+            musicButton.addEventListener("click", function () {
+
+                var isVisible = playerSection.classList.toggle("player-visible");
+
+                if (isVisible) {
+
+                    if (!audio.src) {
+                        loadMusic(0);
+                    } else if (audio.paused) {
+                        var promise = audio.play();
+
+                        if (promise && promise.catch) {
+                            promise.catch(function () {
+                                note.textContent = "Não foi possível iniciar a reprodução.";
+                            });
+                        }
+                    }
+
+                } else {
+                    audio.pause();
+                }
+
             });
+
+        }
+
+        /* VOLUME */
+
+        root.querySelectorAll(".vol-btn[data-volume]").forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                audio.volume = Number(button.getAttribute("data-volume"));
+
+            });
+
         });
 
+        /* PRÓXIMA MÚSICA AUTOMÁTICA */
+
+        audio.addEventListener("ended", function () {
+
+            currentTrack = (currentTrack + 1) % playlist.length;
+
+            loadMusic(currentTrack);
+
+        });
+
+        /* GALERIA */
+
         root.querySelectorAll(".gal-thumb[data-image]").forEach(function (button) {
+
             button.addEventListener("click", function () {
+
                 zoomImg.src = button.getAttribute("data-image");
+
                 zoomOverlay.classList.add("active");
+
                 zoomOverlay.setAttribute("aria-hidden", "false");
+
             });
+
         });
 
         function closeZoom() {
-            zoomOverlay.classList.remove("active");
-            zoomOverlay.setAttribute("aria-hidden", "true");
-            window.setTimeout(function () {
-                if (!zoomOverlay.classList.contains("active")) zoomImg.src = "";
-            }, 250);
-        }
-        zoomOverlay.addEventListener("click", closeZoom);
-        document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape") closeZoom();
-            if (event.ctrlKey && ["u","U","s","S"].indexOf(event.key) !== -1) {
-                event.preventDefault();
-                showSecurityMessage();
-            }
-        });
 
-        audio.addEventListener("ended", function () {
-            currentTrack = (currentTrack + 1) % playlist.length;
-            loadMusic(currentTrack);
-        });
+            zoomOverlay.classList.remove("active");
+
+            zoomOverlay.setAttribute("aria-hidden", "true");
+
+            window.setTimeout(function () {
+
+                if (!zoomOverlay.classList.contains("active")) {
+                    zoomImg.src = "";
+                }
+
+            }, 250);
+
+        }
+
+        zoomOverlay.addEventListener("click", closeZoom);
+
+        /* SEGURANÇA */
+
+        function showSecurityMessage() {
+
+            var message = root.querySelector("#sec-msg");
+
+            message.classList.add("show-sec");
+
+            window.setTimeout(function () {
+                message.classList.remove("show-sec");
+            }, 1800);
+
+        }
+
+        /* BLOQUEIO DO CTRL + U */
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeZoom();
+            }
+
+            var key = event.key.toLowerCase();
+
+            if (event.ctrlKey && key === "u") {
+
+                event.preventDefault();
+
+                showSecurityMessage();
+
+            }
+
+        }, true);
+
+        /* BLOQUEIO DO BOTÃO DIREITO */
 
         document.addEventListener("contextmenu", function (event) {
+
+            if (root.contains(event.target)) {
+
+                event.preventDefault();
+
+                showSecurityMessage();
+
+            }
+
+        }, true);
+
+        /* BLOQUEIO DE SELEÇÃO E ARRASTAMENTO */
+
+        document.addEventListener("selectstart", function (event) {
+
             if (root.contains(event.target)) {
                 event.preventDefault();
-                showSecurityMessage();
             }
+
         });
-        document.addEventListener("selectstart", function (event) {
-            if (root.contains(event.target)) event.preventDefault();
-        });
+
         document.addEventListener("dragstart", function (event) {
-            if (root.contains(event.target)) event.preventDefault();
+
+            if (root.contains(event.target)) {
+                event.preventDefault();
+            }
+
         });
+
     }
 
     if (document.readyState === "loading") {
+
         document.addEventListener("DOMContentLoaded", initXatspace);
+
     } else {
+
         initXatspace();
+
     }
+
 })();
 </script>
