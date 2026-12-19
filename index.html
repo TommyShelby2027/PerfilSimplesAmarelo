@@ -6,13 +6,13 @@ body{background:#050505;overflow-x:hidden}
 .bg-glow:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.72)}
 
 /* ENTRADA: botão circular e composição central */
-#landing-page{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(212,175,55,.13),rgba(0,0,0,.88) 58%),rgba(0,0,0,.5);transition:opacity .8s,visibility .8s}
+#landing-page{position:fixed;inset:0;z-index:10000;pointer-events:auto;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(212,175,55,.13),rgba(0,0,0,.88) 58%),rgba(0,0,0,.5);transition:opacity .8s,visibility .8s}
 .entry-orbit{width:220px;height:220px;display:grid;place-items:center;position:relative;border:1px solid rgba(212,175,55,.38);border-radius:50%;box-shadow:0 0 0 18px rgba(212,175,55,.025),0 0 0 38px rgba(212,175,55,.018),0 0 55px rgba(212,175,55,.1);animation:orbitPulse 4s ease-in-out infinite}
 .entry-orbit:before,.entry-orbit:after{content:"";position:absolute;border:1px solid rgba(255,223,126,.35);border-radius:50%;transform:rotate(-35deg)}
 .entry-orbit:before{inset:13px}
 .entry-orbit:after{inset:-10px;border-style:dashed;opacity:.5}
 @keyframes orbitPulse{50%{box-shadow:0 0 0 23px rgba(212,175,55,.035),0 0 0 48px rgba(212,175,55,.025),0 0 70px rgba(212,175,55,.2)}}
-.enter-btn{width:118px;height:118px;border-radius:50%;border:1px solid #ffdf7e;background:linear-gradient(145deg,#ffdf7e,#d4af37 65%,#98751f);color:#090909;font-size:16px;font-weight:900;letter-spacing:3px;cursor:pointer;box-shadow:0 0 30px rgba(212,175,55,.3);transition:.3s}
+.enter-btn{position:relative;z-index:10001;pointer-events:auto;touch-action:manipulation;width:118px;height:118px;border-radius:50%;border:1px solid #ffdf7e;background:linear-gradient(145deg,#ffdf7e,#d4af37 65%,#98751f);color:#090909;font-size:16px;font-weight:900;letter-spacing:3px;cursor:pointer;box-shadow:0 0 30px rgba(212,175,55,.3);transition:.3s}
 .enter-btn:hover{transform:scale(1.08);box-shadow:0 0 48px rgba(212,175,55,.6)}
 
 /* NOVA ESTRUTURA: MENU LATERAL + ÁREA DE CONTEÚDO */
@@ -82,7 +82,7 @@ body{background:#050505;overflow-x:hidden}
 
 <div id="landing-page">
     <div class="entry-orbit">
-        <button class="enter-btn" onclick="startExperience()">ENTER</button>
+        <button class="enter-btn" id="enter-button" type="button">ENTER</button>
     </div>
 </div>
 
@@ -230,3 +230,16 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('selectstart',e=>e.preventDefault());
 document.addEventListener('dragstart',e=>e.preventDefault());
 </script>
+
+
+/* GARANTE O CLIQUE NO BOTÃO ENTER */
+(function bindEnterButton(){
+    const enterButton = document.getElementById('enter-button');
+    if (enterButton) {
+        enterButton.addEventListener('click', startExperience);
+        enterButton.addEventListener('touchend', function(event) {
+            event.preventDefault();
+            startExperience();
+        }, { passive: false });
+    }
+})();
