@@ -173,7 +173,7 @@ function startExperience(){
     landing.style.opacity='0';
     landing.style.visibility='hidden';
     document.getElementById('main-content').classList.add('visible');
-    document.getElementById('player-section').style.display='block';
+    const playerSection=document.getElementById('player-section');\n    if(playerSection)playerSection.style.display='block';
     if(!aud.src)loadM(0);
 }
 function openTab(id){
@@ -229,17 +229,21 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('selectstart',e=>e.preventDefault());
 document.addEventListener('dragstart',e=>e.preventDefault());
-</script>
-
-
 /* GARANTE O CLIQUE NO BOTÃO ENTER */
 (function bindEnterButton(){
-    const enterButton = document.getElementById('enter-button');
-    if (enterButton) {
+    function bind(){
+        const enterButton = document.getElementById('enter-button');
+        if (!enterButton) return;
         enterButton.addEventListener('click', startExperience);
         enterButton.addEventListener('touchend', function(event) {
             event.preventDefault();
             startExperience();
         }, { passive: false });
     }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bind);
+    } else {
+        bind();
+    }
 })();
+</script>
