@@ -1,4 +1,3 @@
-
 <style>
 /* =====================================================
    XATSPACE — LUXURY BLACK & GOLD REDESIGN
@@ -870,6 +869,10 @@
 
             landing.classList.add("xs-leaving");
             main.classList.add("visible");
+
+            // Inicia a primeira música no mesmo clique do ENTER.
+            // Isso permite que o navegador autorize a reprodução.
+            loadMusic(0);
 
             window.setTimeout(function () {
                 landing.style.display = "none";
