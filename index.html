@@ -1,429 +1,232 @@
 <style>
-    /* --- CONFIGURAÇÕES DE FUNDO --- */
-    body, #xat_user_id {
-        margin: 0;
-        padding: 0;
-        font-family: 'Segoe UI', Tahoma, sans-serif;
-        color: white;
-        overflow-x: hidden;
-    }
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:'Segoe UI',Tahoma,sans-serif;color:#fff}
+body{background:#050505;overflow-x:hidden}
+.bg-glow{position:fixed;inset:0;z-index:-2;background:url('https://i.imgur.com/UB2QLtd.gif') center/cover no-repeat}
+.bg-glow:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.72)}
 
-    .bg-glow {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background-image: url('https://i.imgur.com/UB2QLtd.gif');
-        background-size: cover;
-        background-position: center;
-        z-index: -2;
-    }
+/* ENTRADA: botão circular e composição central */
+#landing-page{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(212,175,55,.13),rgba(0,0,0,.88) 58%),rgba(0,0,0,.5);transition:opacity .8s,visibility .8s}
+.entry-orbit{width:220px;height:220px;display:grid;place-items:center;position:relative;border:1px solid rgba(212,175,55,.38);border-radius:50%;box-shadow:0 0 0 18px rgba(212,175,55,.025),0 0 0 38px rgba(212,175,55,.018),0 0 55px rgba(212,175,55,.1);animation:orbitPulse 4s ease-in-out infinite}
+.entry-orbit:before,.entry-orbit:after{content:"";position:absolute;border:1px solid rgba(255,223,126,.35);border-radius:50%;transform:rotate(-35deg)}
+.entry-orbit:before{inset:13px}
+.entry-orbit:after{inset:-10px;border-style:dashed;opacity:.5}
+@keyframes orbitPulse{50%{box-shadow:0 0 0 23px rgba(212,175,55,.035),0 0 0 48px rgba(212,175,55,.025),0 0 70px rgba(212,175,55,.2)}}
+.enter-btn{width:118px;height:118px;border-radius:50%;border:1px solid #ffdf7e;background:linear-gradient(145deg,#ffdf7e,#d4af37 65%,#98751f);color:#090909;font-size:16px;font-weight:900;letter-spacing:3px;cursor:pointer;box-shadow:0 0 30px rgba(212,175,55,.3);transition:.3s}
+.enter-btn:hover{transform:scale(1.08);box-shadow:0 0 48px rgba(212,175,55,.6)}
 
-    /* --- TELA DE ENTRADA (LANDING PAGE) --- */
-    #landing-page {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 1000;
-        transition: opacity 1s ease, visibility 1s;
-        background: rgba(0,0,0,0.2);
-    }
-
-    .enter-btn {
-        padding: 18px 50px;
-        font-size: 22px;
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 3px;
-        color: white;
-        border: none;
-        border-radius: 50px;
-        cursor: pointer;
-        background: linear-gradient(270deg, #d4af37, #ffdf7e, #8a6d3b, #d4af37);
-        background-size: 600% 600%;
-        animation: textGradient 4s ease infinite;
-        box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
-        transition: transform 0.3s ease;
-    }
-
-    .enter-btn:hover {
-        transform: scale(1.1);
-        box-shadow: 0 0 30px rgba(212, 175, 55, 0.7);
-    }
-
-    /* --- ESTRUTURA PRINCIPAL --- */
-    .main-wrapper {
-        max-width: 900px;
-        margin: 40px auto;
-        background: rgba(10, 10, 10, 0.85);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(212, 175, 55, 0.3);
-        border-radius: 20px;
-        box-shadow: 0 0 30px rgba(0,0,0,0.8), 0 0 15px rgba(212, 175, 55, 0.2);
-        overflow: hidden;
-        opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 1.5s ease, transform 1.5s ease;
-    }
-
-    .main-wrapper.visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    /* --- CABEÇALHO UNIFICADO --- */
-    .header-banner {
-        height: 250px; /* Aumentado para acomodar os novos elementos */
-        position: relative;
-        border-bottom: 2px solid #d4af37;
-        display: flex;
-        flex-direction: column; /* Organiza avatar e texto verticalmente */
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        padding-top: 20px; /* Espaço no topo */
-    }
-
-    @keyframes textGradient {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
-
-    /* Container para os textos Nome e ID */
-    .header-text-container {
-        text-align: center;
-        width: 100%;
-        margin-top: 10px; /* Espaço após o avatar */
-    }
-
-    .header-text {
-        font-size: 60px; /* Ligeiramente menor para caber melhor */
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: -1px;
-        line-height: 1;
-        background: linear-gradient(270deg, #d4af37, #ffdf7e, #1a1a1a, #d4af37);
-        background-size: 600% 600%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: textGradient 6s ease infinite;
-        text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
-        display: block; /* Garante que ocupe a linha toda */
-    }
-
-    .header-id {
-        font-size: 24px; /* Letras menores */
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        line-height: 1.2;
-        background: linear-gradient(270deg, #d4af37, #ffdf7e, #1a1a1a, #d4af37);
-        background-size: 600% 600%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: textGradient 6s ease infinite;
-        text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
-        display: block; /* Garante que fique abaixo do nome */
-        margin-top: 5px;
-    }
-
-    /* --- ANIMAÇÕES DA FOTO DE PERFIL --- */
-    @keyframes floatAvatar {
-        0% { transform: translateY(0px); }
-        50% { transform: translateY(-10px); }
-        100% { transform: translateY(0px); }
-    }
-
-    @keyframes glowAvatar {
-        0% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); border-color: #d4af37; }
-        50% { box-shadow: 0 0 25px rgba(212, 175, 55, 0.8); border-color: #ffdf7e; }
-        100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); border-color: #d4af37; }
-    }
-
-    .avatar-box {
-        position: relative; /* Mudado de absolute para relative para flutuar dentro */
-        text-align: center;
-        animation: floatAvatar 4s ease-in-out infinite; 
-        margin-bottom: 10px; /* Espaço antes do texto */
-        z-index: 10; /* Garante que fique acima de outros efeitos se houver */
-    }
-
-    .avatar-img {
-        width: 120px; /* Ligeiramente menor para equilibrar com o texto */
-        height: 120px;
-        border-radius: 50%;
-        border: 4px solid #d4af37;
-        background: url('https://i.imgur.com/YDKnxJi.jpeg') center/cover;
-        animation: glowAvatar 3s infinite; 
-        margin: 0 auto; /* Centraliza horizontalmente */
-    }
-
-    /* --- CONTEÚDO --- */
-    .profile-content {
-        display: grid;
-        grid-template-columns: 1fr 320px;
-        gap: 25px;
-        padding: 40px; /* Ajustado o padding superior pois o avatar subiu */
-    }
-
-    .card {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 20px;
-        border-radius: 12px;
-        margin-bottom: 20px;
-    }
-
-    .card h3 {
-        margin-top: 0;
-        color: #d4af37;
-        border-left: 4px solid #d4af37;
-        padding-left: 10px;
-        font-size: 18px;
-    }
-
-    /* --- ABAS E BOTÕES --- */
-    .nav-tabs {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 20px;
-        flex-wrap: wrap;
-    }
-
-    .tab-btn {
-        background: transparent;
-        border: 1px solid #d4af37;
-        color: #d4af37;
-        padding: 8px 15px;
-        border-radius: 5px;
-        cursor: pointer;
-        font-weight: bold;
-        transition: 0.3s;
-    }
-
-    .tab-btn:hover { background: rgba(212, 175, 55, 0.2); }
-
-    .content-pane { display: none; }
-    .active-pane { display: block; animation: fadeIn 0.4s ease; }
-
-    /* --- GALERIA GRID --- */
-    .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-    }
-
-    .gal-thumb {
-        width: 100%;
-        height: 80px;
-        border-radius: 6px;
-        background-size: cover;
-        background-position: center;
-        border: 1px solid #444;
-        cursor: zoom-in;
-        transition: 0.3s;
-    }
-    .gal-thumb:hover { border-color: #d4af37; transform: scale(1.05); }
-
-    /* --- PLAYER --- */
-    #player-section {
-        display: none; 
-        background: #000;
-        padding: 15px;
-        border-radius: 10px;
-        border: 1px solid #d4af37;
-        text-align: center;
-    }
-
-    .vol-btn {
-        background: #d4af37;
-        border: none;
-        color: black;
-        padding: 4px 10px;
-        margin: 2px;
-        font-size: 11px;
-        font-weight: bold;
-        cursor: pointer;
-        border-radius: 3px;
-    }
-
-    /* --- ZOOM & SEGURANÇA --- */
-    #zoom-overlay {
-        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(0,0,0,0.9); display: none;
-        justify-content: center; align-items: center; z-index: 5000;
-        cursor: zoom-out; backdrop-filter: blur(8px);
-    }
-    #zoom-img {
-        max-width: 90%; max-height: 85%; border: 3px solid #d4af37;
-        border-radius: 10px; transform: scale(0.8); transition: 0.3s;
-    }
-    #zoom-overlay.active #zoom-img { transform: scale(1); }
-
-    #sec-msg {
-        position: fixed; bottom: -60px; left: 50%; transform: translateX(-50%);
-        background: #d4af37; color: black; padding: 12px 30px;
-        font-weight: bold; border-radius: 8px 8px 0 0; transition: 0.4s; z-index: 6000;
-    }
-    .show-sec { bottom: 0 !important; }
-
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+/* NOVA ESTRUTURA: MENU LATERAL + ÁREA DE CONTEÚDO */
+.main-wrapper{width:min(1100px,95%);min-height:650px;margin:35px auto;display:grid;grid-template-columns:210px minmax(0,1fr);overflow:hidden;border:1px solid rgba(212,175,55,.35);border-radius:15px;background:rgba(7,7,7,.93);box-shadow:0 20px 70px #000,0 0 28px rgba(212,175,55,.08);opacity:0;transform:scale(.98);transition:opacity .9s,transform .9s}
+.main-wrapper.visible{opacity:1;transform:scale(1)}
+.side-rail{position:relative;display:flex;flex-direction:column;align-items:center;padding:30px 17px;background:linear-gradient(180deg,rgba(25,20,8,.94),rgba(5,5,5,.98));border-right:1px solid rgba(212,175,55,.25)}
+.rail-avatar{width:104px;height:104px;border-radius:50%;border:2px solid #d4af37;background:url('https://i.imgur.com/YDKnxJi.jpeg') center/cover;box-shadow:0 0 25px rgba(212,175,55,.25)}
+.rail-name{margin:16px 0 4px;color:#ffdf7e;font-size:17px;font-weight:900;letter-spacing:1px;text-align:center;text-transform:uppercase;overflow-wrap:anywhere}
+.rail-id{color:#8f793e;font-size:10px;letter-spacing:2px}
+.rail-line{width:45px;height:1px;margin:25px 0;background:#8e712a}
+.nav-tabs{width:100%;display:flex;flex-direction:column;gap:8px}
+.tab-btn{width:100%;padding:12px 13px;text-align:left;border:1px solid transparent;border-radius:5px;background:transparent;color:#b7a36b;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.25s}
+.tab-btn:hover,.tab-btn:focus-visible{outline:none;color:#080808;background:#d4af37;border-color:#ffdf7e}
+.rail-footer{margin-top:auto;padding-top:35px;color:#65552d;font-size:9px;letter-spacing:2px;text-align:center;line-height:1.8}
+.content-area{min-width:0;padding:27px 30px 30px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:23px;padding-bottom:15px;border-bottom:1px solid rgba(212,175,55,.2)}
+.topline-label{color:#d4af37;font-size:10px;font-weight:800;letter-spacing:4px;text-transform:uppercase}
+.topline-dot{width:7px;height:7px;border-radius:50%;background:#d4af37;box-shadow:0 0 12px #d4af37}
+.header-banner{position:relative;min-height:220px;display:flex;align-items:flex-end;padding:28px 30px;overflow:hidden;border:1px solid rgba(212,175,55,.3);border-radius:10px;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.3)),url('https://i.imgur.com/UB2QLtd.gif') center/cover}
+.header-banner:after{content:"";position:absolute;width:240px;height:240px;right:-80px;top:-120px;border:1px solid rgba(212,175,55,.35);border-radius:50%;box-shadow:0 0 0 20px rgba(212,175,55,.04),0 0 0 45px rgba(212,175,55,.025)}
+.header-text-container{position:relative;z-index:1}
+.header-kicker{display:block;margin-bottom:9px;color:#b99a48;font-size:9px;letter-spacing:4px}
+.header-text{display:block;color:#ffdf7e;font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1;text-transform:uppercase;text-shadow:0 0 20px rgba(212,175,55,.25);overflow-wrap:anywhere}
+.header-id{display:inline-block;margin-top:12px;padding:5px 9px;border:1px solid rgba(212,175,55,.5);border-radius:3px;color:#d4af37;font-size:10px;letter-spacing:2px}
+.content-pane{display:none}
+.active-pane{display:block;animation:fadeIn .35s ease}
+.content-columns{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:17px;margin-top:20px}
+.card{min-width:0;margin-bottom:17px;padding:20px;border:1px solid rgba(255,255,255,.09);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.card h3{margin:0 0 15px;padding-left:11px;border-left:3px solid #d4af37;color:#d4af37;font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.card p{margin:9px 0;color:#c9c9c9;font-size:12px;line-height:1.8}
+.card b{color:#ffdf7e}
+.mini-panel{padding:18px;border:1px solid rgba(212,175,55,.22);border-radius:8px;background:rgba(0,0,0,.3);text-align:center}
+.mini-panel strong{display:block;margin-bottom:8px;color:#d4af37;font-size:10px;letter-spacing:2px}
+.mini-panel span{color:#777;font-size:10px;line-height:1.8}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gal-thumb{width:100%;height:115px;border:1px solid rgba(212,175,55,.3);border-radius:5px;background-size:cover;background-position:center;cursor:zoom-in;transition:.25s}
+.gal-thumb:hover{transform:scale(1.035);border-color:#ffdf7e;box-shadow:0 0 18px rgba(212,175,55,.2)}
+#player-section{display:none;margin-top:20px;padding:20px;border:1px solid rgba(212,175,55,.4);border-radius:8px;background:linear-gradient(135deg,rgba(35,27,9,.85),rgba(0,0,0,.95));text-align:center}
+#player-section h3{margin:0 0 14px;color:#d4af37;font-size:12px;letter-spacing:2px}
+#track-title{display:block;color:#c8c8c8;font-size:11px;white-space:nowrap;overflow:hidden}
+.vol-btn{margin:4px;padding:6px 11px;border:1px solid #d4af37;border-radius:3px;background:#d4af37;color:#080808;font-size:10px;font-weight:900;cursor:pointer}
+.vol-btn:hover{background:#ffdf7e}
+#zoom-overlay{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.94);backdrop-filter:blur(8px);cursor:zoom-out}
+#zoom-img{max-width:90%;max-height:85%;border:2px solid #d4af37;border-radius:8px;transform:scale(.9);transition:.25s}
+#zoom-overlay.active #zoom-img{transform:scale(1)}
+#sec-msg{position:fixed;z-index:6000;left:50%;bottom:-60px;transform:translateX(-50%);padding:11px 24px;border-radius:7px 7px 0 0;background:#d4af37;color:#080808;font-size:11px;font-weight:900;white-space:nowrap;transition:bottom .3s}
+.show-sec{bottom:0!important}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){
+ .main-wrapper{width:94%;margin:14px auto;grid-template-columns:1fr}
+ .side-rail{padding:18px 15px;border-right:0;border-bottom:1px solid rgba(212,175,55,.25)}
+ .rail-avatar{width:75px;height:75px}
+ .rail-name{margin:9px 0 3px;font-size:14px}
+ .rail-line,.rail-footer{display:none}
+ .nav-tabs{margin-top:15px;flex-direction:row;justify-content:center;flex-wrap:wrap}
+ .tab-btn{width:auto;text-align:center;padding:9px 12px;font-size:10px}
+ .content-area{padding:16px}
+ .header-banner{min-height:175px;padding:20px}
+ .content-columns{grid-template-columns:1fr}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gal-thumb{height:125px}
+}
+@media(max-width:380px){.tab-btn{padding:8px 9px;letter-spacing:.7px}.card{padding:15px}}
 </style>
 
 <div class="bg-glow"></div>
 
 <div id="landing-page">
-    <button class="enter-btn" onclick="startExperience()">Entrar</button>
+    <div class="entry-orbit">
+        <button class="enter-btn" onclick="startExperience()">ENTER</button>
+    </div>
 </div>
 
 <div class="main-wrapper" id="main-content">
-    <div class="header-banner">
-        <div class="avatar-box">
-            <div class="avatar-img"></div>
-        </div>
-        <div class="header-text-container">
-            <span class="header-text">Nome aqui</span>
-            <span class="header-id">ID: 123456</span>
-        </div>
-    </div>
+    <aside class="side-rail">
+        <div class="rail-avatar"></div>
+        <div class="rail-name">Nome aqui</div>
+        <div class="rail-id">ID: 123456</div>
+        <div class="rail-line"></div>
+        <nav class="nav-tabs">
+            <button class="tab-btn" onclick="openTab('tab-inicio')">Início</button>
+            <button class="tab-btn" onclick="openTab('tab-perfil')">Perfil</button>
+            <button class="tab-btn" onclick="openTab('tab-galeria')">Galeria</button>
+            <button class="tab-btn" onclick="toggleMusic()">Player</button>
+        </nav>
+        <div class="rail-footer">XATSPACE<br>© 2026</div>
+    </aside>
 
-    <div class="profile-content">
-        <div class="left-side">
-            <div class="nav-tabs">
-                <button class="tab-btn" onclick="openTab('tab-inicio')">Início</button>
-                <button class="tab-btn" onclick="openTab('tab-perfil')">Perfil</button>
-                <button class="tab-btn" onclick="openTab('tab-galeria')">Galeria</button>
-                <button class="tab-btn" onclick="toggleMusic()">Player</button>
+    <main class="content-area">
+        <div class="topline">
+            <span class="topline-label">Personal space</span>
+            <span class="topline-dot"></span>
+        </div>
+
+        <header class="header-banner">
+            <div class="header-text-container">
+                <span class="header-kicker">WELCOME TO MY SPACE</span>
+                <span class="header-text">Nome aqui</span>
+                <span class="header-id">ID: 123456</span>
             </div>
+        </header>
 
-            <div id="tab-inicio" class="content-pane active-pane">
+        <div id="tab-inicio" class="content-pane active-pane">
+            <div class="content-columns">
                 <div class="card">
                     <h3>Sobre o Projeto</h3>
                     <p>Bem-vindo ao centro de tecnologia Xatspace. Especialista em hardware e design digital.</p>
                 </div>
-            </div>
-
-            <div id="tab-perfil" class="content-pane">
-                <div class="card">
-                    <h3>Dados Pessoais</h3>
-                    <p><b>🌍 País:</b> Brasil | <b>🎂 Idade:</b> 20 Anos</p>
-                    <p><b>🗣️ Idioma:</b> Português - Espanhol | <b>📅 Ano:</b> 2026</p>
-                    <p><b>♈ Signo:</b> Áries</p>
-                </div>
-            </div>
-
-            <div id="tab-galeria" class="content-pane">
-                <div class="card">
-                    <h3>Minha Galeria</h3>
-                    <div class="gallery-grid">
-                        <div class="gal-thumb" style="background-image: url('https://i.imgur.com/LSZOs8Q.jpeg')" onclick="zoom('https://i.imgur.com/LSZOs8Q.jpeg')"></div>
-                        <div class="gal-thumb" style="background-image: url('https://i.imgur.com/BGULIuI.jpeg')" onclick="zoom('https://i.imgur.com/BGULIuI.jpeg')"></div>
-                        <div class="gal-thumb" style="background-image: url('https://i.imgur.com/HCn75BA.jpeg')" onclick="zoom('https://i.imgur.com/HCn75BA.jpeg')"></div>
-                        <div class="gal-thumb" style="background-image: url('https://i.imgur.com/QvXRzEF.jpeg')" onclick="zoom('https://i.imgur.com/QvXRzEF.jpeg')"></div>
-                        <div class="gal-thumb" style="background-image: url('https://i.imgur.com/0h6IQIZ.jpeg')" onclick="zoom('https://i.imgur.com/0h6IQIZ.jpeg')"></div>
-                    </div>
+                <div class="mini-panel">
+                    <strong>PROFILE STATUS</strong>
+                    <span>Espaço pessoal<br>Online · 2026</span>
                 </div>
             </div>
         </div>
 
-        <div class="right-side">
-            <div id="player-section">
-                <h3 style="color:#d4af37; font-size: 14px; margin-bottom: 10px;">Music Player</h3>
-                <marquee id="track-title" style="font-size: 11px; color: #aaa;">Carregando...</marquee>
-                <audio id="player-core"></audio>
-                <div style="margin-top:10px;">
-                    <span style="font-size:10px">VOL:</span>
-                    <button class="vol-btn" onclick="setV(0)">0%</button>
-                    <button class="vol-btn" onclick="setV(0.5)">50%</button>
-                    <button class="vol-btn" onclick="setV(1)">100%</button>
-                </div>
-            </div>
-
-            <div class="card" style="margin-top:20px; text-align:center; font-size:11px; color:#555;">
-                XATSPACE SECURITY <br> © 2026
+        <div id="tab-perfil" class="content-pane">
+            <div class="card" style="margin-top:20px">
+                <h3>Dados Pessoais</h3>
+                <p><b>🌍 País:</b> Brasil | <b>🎂 Idade:</b> 20 Anos</p>
+                <p><b>🗣️ Idioma:</b> Português - Espanhol | <b>📅 Ano:</b> 2026</p>
+                <p><b>♈ Signo:</b> Áries</p>
             </div>
         </div>
-    </div>
+
+        <div id="tab-galeria" class="content-pane">
+            <div class="card" style="margin-top:20px">
+                <h3>Minha Galeria</h3>
+                <div class="gallery-grid">
+                    <div class="gal-thumb" style="background-image:url('https://i.imgur.com/LSZOs8Q.jpeg')" onclick="zoom('https://i.imgur.com/LSZOs8Q.jpeg')"></div>
+                    <div class="gal-thumb" style="background-image:url('https://i.imgur.com/BGULIuI.jpeg')" onclick="zoom('https://i.imgur.com/BGULIuI.jpeg')"></div>
+                    <div class="gal-thumb" style="background-image:url('https://i.imgur.com/HCn75BA.jpeg')" onclick="zoom('https://i.imgur.com/HCn75BA.jpeg')"></div>
+                    <div class="gal-thumb" style="background-image:url('https://i.imgur.com/QvXRzEF.jpeg')" onclick="zoom('https://i.imgur.com/QvXRzEF.jpeg')"></div>
+                    <div class="gal-thumb" style="background-image:url('https://i.imgur.com/0h6IQIZ.jpeg')" onclick="zoom('https://i.imgur.com/0h6IQIZ.jpeg')"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="player-section">
+            <h3>Music Player</h3>
+            <marquee id="track-title">Carregando...</marquee>
+            <audio id="player-core" preload="none"></audio>
+            <div style="margin-top:13px">
+                <span style="font-size:10px;color:#aaa">VOL:</span>
+                <button class="vol-btn" onclick="setV(0)">0%</button>
+                <button class="vol-btn" onclick="setV(0.5)">50%</button>
+                <button class="vol-btn" onclick="setV(1)">100%</button>
+            </div>
+        </div>
+    </main>
 </div>
 
-<div id="zoom-overlay" onclick="closeZ()"><img id="zoom-img" src=""></div>
+<div id="zoom-overlay" onclick="closeZ()"><img id="zoom-img" src="" alt="Imagem ampliada"></div>
 <div id="sec-msg">Copyright - Acesso Proibido</div>
 
 <script>
-    /* --- LOGICA DE TRANSIÇÃO --- */
-    function startExperience() {
-        const lp = document.getElementById('landing-page');
-        const main = document.getElementById('main-content');
-        
-        lp.style.opacity = '0';
-        lp.style.visibility = 'hidden';
-        
-        main.classList.add('visible');
-        
-        // Inicia a música automaticamente
-        if(!aud.src) loadM(0);
-        document.getElementById('player-section').style.display = "block";
+function startExperience(){
+    const landing=document.getElementById('landing-page');
+    landing.style.opacity='0';
+    landing.style.visibility='hidden';
+    document.getElementById('main-content').classList.add('visible');
+    document.getElementById('player-section').style.display='block';
+    if(!aud.src)loadM(0);
+}
+function openTab(id){
+    document.querySelectorAll('.content-pane').forEach(p=>p.classList.remove('active-pane'));
+    const pane=document.getElementById(id);
+    if(pane)pane.classList.add('active-pane');
+}
+function zoom(url){
+    const overlay=document.getElementById('zoom-overlay');
+    document.getElementById('zoom-img').src=url;
+    overlay.style.display='flex';
+    setTimeout(()=>overlay.classList.add('active'),10);
+}
+function closeZ(){
+    const overlay=document.getElementById('zoom-overlay');
+    overlay.classList.remove('active');
+    setTimeout(()=>overlay.style.display='none',260);
+}
+const playlist=[
+    {name:"Avicii - Without You (Sound Rush Hardstyle Bootleg)",url:"https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"},
+    {name:"Billie Eilish - Bad Guy (Tiesto Remix)",url:"https://www.dropbox.com/scl/fi/5egzcbhoow3h4u0csxp5s/Billie-Eilish-Bad-Guy-Ti-sto-Remix.mp3?rlkey=2p7vsfo6lv8oxmis7iv1nih2f&st=2ldonj76&raw=1"}
+];
+let curr=0;
+const aud=document.getElementById('player-core');
+const tit=document.getElementById('track-title');
+function loadM(index){
+    curr=(index+playlist.length)%playlist.length;
+    aud.src=playlist[curr].url;
+    tit.textContent="Tocando: "+playlist[curr].name;
+    const attempt=aud.play();
+    if(attempt&&attempt.catch)attempt.catch(()=>{tit.textContent="Não foi possível iniciar: "+playlist[curr].name});
+}
+aud.addEventListener('ended',()=>loadM((curr+1)%playlist.length));
+function setV(value){aud.volume=value}
+function toggleMusic(){
+    const section=document.getElementById('player-section');
+    const visible=getComputedStyle(section).display!=='none';
+    section.style.display=visible?'none':'block';
+    if(!visible&&!aud.src)loadM(0);
+}
+function sAlert(){
+    const box=document.getElementById('sec-msg');
+    box.classList.add('show-sec');
+    clearTimeout(window.secAlertTimer);
+    window.secAlertTimer=setTimeout(()=>box.classList.remove('show-sec'),2000);
+}
+document.addEventListener('contextmenu',e=>{e.preventDefault();sAlert()});
+document.addEventListener('keydown',e=>{
+    const key=e.key.toLowerCase();
+    if((e.ctrlKey&&['u','s'].includes(key))||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(key))||key==='f12'){
+        e.preventDefault();sAlert();
     }
-
-    function openTab(id) {
-        document.querySelectorAll('.content-pane').forEach(p => p.classList.remove('active-pane'));
-        document.getElementById(id).classList.add('active-pane');
-    }
-
-    function zoom(url) {
-        const o = document.getElementById('zoom-overlay');
-        const i = document.getElementById('zoom-img');
-        i.src = url; o.style.display = 'flex';
-        setTimeout(() => o.classList.add('active'), 10);
-    }
-    function closeZ() {
-        const o = document.getElementById('zoom-overlay');
-        o.classList.remove('active');
-        setTimeout(() => o.style.display = 'none', 300);
-    }
-
-    const playlist = [
-        { n: "Abraham-Mateo - BAI LALA", u: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
-        { n: "Alex Warren - Ordinary", u: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },
-        { n: "Eminem - You dont know", u: "https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1" },
-        { n: "The Sound of Silence", u: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
-        { n: "Desireless - Voyage Voyage", u: "https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1" }
-    ];
-    let curr = 0;
-    const aud = document.getElementById('player-core');
-    const tit = document.getElementById('track-title');
-
-    function loadM(i) {
-        aud.src = playlist[i].u;
-        tit.innerText = "Tocando: " + playlist[i].n;
-        aud.play();
-    }
-    aud.onended = () => { curr = (curr + 1) % playlist.length; loadM(curr); };
-    function setV(v) { aud.volume = v; }
-    function toggleMusic() {
-        const s = document.getElementById('player-section');
-        if(s.style.display === "block") { s.style.display = "none"; }
-        else { s.style.display = "block"; if(!aud.src) loadM(0); }
-    }
-
-    function sAlert() {
-        const a = document.getElementById('sec-msg');
-        a.classList.add('show-sec');
-        setTimeout(() => a.classList.remove('show-sec'), 2000);
-    }
-    document.addEventListener('contextmenu', e => { e.preventDefault(); sAlert(); });
-    document.addEventListener('keydown', e => {
-        if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S')) {
-            e.preventDefault(); sAlert();
-        }
-    });
-    document.addEventListener('selectstart', e => e.preventDefault());
-    document.addEventListener('dragstart', e => e.preventDefault());
+});
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
 </script>
